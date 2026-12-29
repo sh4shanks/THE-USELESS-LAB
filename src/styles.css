@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+/* Layout: an editorial lab notebook. Thick ink rules, specimen cards, one loud block per screen. */
+@theme {
+  --color-paper: #f7f3e8;
+  --color-card: #fffcf3;
+  --color-ink: #17150f;
+  --color-volt: #ffe227;
+  --color-cobalt: #2342d8;
+  --color-tang: #ff6a1a;
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Black', sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+}
+
+/* A deliberately single, warm light theme. */
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+/* In the base layer so that component and utility classes can still set type on buttons. */
+@layer base {
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+:focus-visible { outline: 3px solid var(--color-cobalt); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--color-volt); }
+::selection { background: var(--color-volt); color: var(--color-ink); }
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 768px) { .wrap { padding-left: 32px; padding-right: 32px; } }
+  .display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; line-height: 0.92; text-wrap: balance; }
+  .label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+    min-height: 48px; padding: 0.7rem 1.3rem;
+    border: 2px solid var(--color-ink); border-radius: 999px;
+    background: var(--color-card); color: var(--color-ink);
+    font-weight: 650; line-height: 1.2; text-align: center;
+    box-shadow: 0 5px 0 var(--color-ink);
+    transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+    touch-action: manipulation; user-select: none;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 7px 0 var(--color-ink); }
+  .btn:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 0 0 var(--color-ink); }
+  .btn:disabled { opacity: 0.45; }
+  .btn-volt { background: var(--color-volt); }
+  .btn-tang { background: var(--color-tang); }
+  .btn-cobalt { background: var(--color-cobalt); color: #fff; }
+  .panel { border: 2px solid var(--color-ink); border-radius: 28px; background: var(--color-card); }
+  .gridpaper {
+    background-image: linear-gradient(#17150f10 1px, transparent 1px), linear-gradient(90deg, #17150f10 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .hazard { background: repeating-linear-gradient(-45deg, var(--color-ink) 0 14px, var(--color-volt) 14px 28px); }
+}
+
+input[type='range'] { width: 100%; accent-color: var(--color-cobalt); height: 32px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
