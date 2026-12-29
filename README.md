@@ -151,7 +151,7 @@ Install the following:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/useless-lab.git
+git clone https://github.com/sh4shanks/useless-lab.git
 ```
 
 ### 2. Enter the project directory
@@ -173,7 +173,7 @@ Copy `.env.example` to `.env` if the project requires environment configuration.
 Set your public website URL:
 
 ```env
-VITE_SITE_URL=https://your-domain.com
+VITE_SITE_URL=https://the-useless-lab.vercel.app
 ```
 
 For local development, use the appropriate local URL.
